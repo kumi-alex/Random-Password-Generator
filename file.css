@@ -1,0 +1,256 @@
+/* Premium Modern CSS for Random Password Generator */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.container {
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(20px);
+    padding: 45px;
+    border-radius: 24px;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5), 
+                0 10px 20px rgba(0, 0, 0, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    width: 100%;
+    max-width: 440px;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+h2 {
+    font-size: 32px;
+    font-weight: 900;
+    color: #1a1a2e;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+    line-height: 1.2;
+}
+
+p {
+    color: #6b7280;
+    margin-bottom: 28px;
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    line-height: 1.6;
+}
+#Genpwd {
+    font-family: 'Courier New', monospace;
+    color: #f8f8f8;
+    letter-spacing: 4px;
+    word-break: break-all;
+}
+
+/* Checkbox styling - Vertical */
+.checkbox-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 32px;
+    text-align: left;
+    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+    padding: 24px;
+    border-radius: 16px;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+.checkbox-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    padding: 10px 14px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    background: white;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.checkbox-item:hover {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    transform: translateX(4px);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+.checkbox-item:hover label {
+    color: white;
+}
+
+input[type="checkbox"] {
+    width: 22px;
+    height: 22px;
+    cursor: pointer;
+    accent-color: #667eea;
+    transition: all 0.3s ease;
+    border: 2px solid #e2e8f0;
+    border-radius: 5px;
+    background: white;
+    flex-shrink: 0;
+}
+
+input[type="checkbox"]:checked {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-color: #667eea;
+    box-shadow: 0 2px 8px rgba(102, 126, 234, 0.4);
+}
+
+.checkbox-item label {
+    color: #374151;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    user-select: none;
+    text-transform: capitalize;
+    transition: color 0.3s ease;
+    line-height: 1.4;
+}
+
+/* Button styling - Premium */
+#Genbtn {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    padding: 20px 40px;
+    font-size: 17px;
+    font-weight: 700;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    width: 100%;
+    margin-bottom: 24px;
+    box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4),
+                0 4px 8px rgba(102, 126, 234, 0.2);
+    position: relative;
+    overflow: hidden;
+}
+
+#Genbtn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s ease;
+}
+
+#Genbtn:hover::before {
+    left: 100%;
+}
+
+#Genbtn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 40px rgba(102, 126, 234, 0.5),
+                0 8px 16px rgba(102, 126, 234, 0.3);
+}
+
+#Genbtn:active {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+}
+
+/* Password display styling - Premium */
+#Genpwd {
+    background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+    padding: 28px;
+    border-radius: 16px;
+    font-size: 24px;
+    font-family: 'Courier New', monospace;
+    color: #00ff88;
+    letter-spacing: 4px;
+    word-break: break-all;
+    min-height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 3px solid transparent;
+    background-clip: padding-box;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: inset 0 4px 20px rgba(0, 0, 0, 0.4),
+                0 0 30px rgba(0, 255, 136, 0.1);
+    position: relative;
+}
+
+#Genpwd::before {
+    content: '';
+    position: absolute;
+    inset: -3px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #667eea, #764ba2, #f093fb);
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+#Genpwd:hover::before {
+    opacity: 1;
+}
+
+#Genpwd:hover {
+    box-shadow: inset 0 4px 20px rgba(0, 0, 0, 0.4),
+                0 0 40px rgba(0, 255, 136, 0.2),
+                0 0 60px rgba(102, 126, 234, 0.2);
+    transform: scale(1.02);
+}
+
+/* Container hover glow */
+.container:hover {
+    box-shadow: 0 35px 70px rgba(0, 0, 0, 0.6),
+                0 15px 30px rgba(0, 0, 0, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+/* Responsive adjustments */
+@media (max-width: 480px) {
+    .container {
+        padding: 32px 24px;
+    }
+
+    h2 {
+        font-size: 24px;
+        letter-spacing: 2px;
+    }
+
+    .checkbox-group {
+        padding: 20px;
+        gap: 10px;
+        grid-template-columns: 1fr;
+    }
+
+    .checkbox-item {
+        padding: 10px 12px;
+    }
+
+    #Genbtn {
+        font-size: 15px;
+        padding: 18px 32px;
+        letter-spacing: 1.5px;
+    }
+
+    #Genpwd {
+        font-size: 20px;
+        padding: 24px;
+        letter-spacing: 3px;
+    }
+}

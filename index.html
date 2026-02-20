@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta description="A program that generates a random password">
+    <link rel="stylesheet" href="file.css">
+    <title>Random Password Generator</title>
+</head>
+<body>
+    <div class="container">
+        <h2>Generate Password</h2>
+        <p>select your preference</p>
+
+        <label for="password-length">Password Length:</label>
+        <input type="number" id="password-length" min="8" max="30" value="12">
+<div class="checkbox-group">
+        <div class="checkbox-item">
+            <input type="checkbox" name="uppercase" id="uppercase">
+            <label for="uppercase">Uppercase</label>
+        </div>
+        <div class="checkbox-item">
+            <input type="checkbox" name="lowercase" id="lowercase">
+            <label for="lowercase">lowercase</label>
+        </div>
+        <div class="checkbox-item">
+            <input type="checkbox" name="numbers" id="numbers">
+            <label for="numbers">Numbers</label>
+        </div>
+        <div class="checkbox-item">
+            <input type="checkbox" name="symbols" id="symbols">
+            <label for="symbols">Symbols</label>
+        </div>
+</div>
+       
+        <button id="Genbtn" onclick="generatePassword()">Generate Password</button>
+        <p id="Genpwd"></p>
+    </div>
+    <script src="backend.js"></script>
+</body>
+</html>
